@@ -1,0 +1,24 @@
+[Unit]
+Description=My Diary personal diary web application
+After=network.target
+
+[Service]
+Type=simple
+User=diary
+Group=diary
+WorkingDirectory=/opt/personal-digital-diary
+Environment=APP_ENV=production
+Environment=DATABASE_PATH=/var/lib/personal-digital-diary/personal_diary.db
+EnvironmentFile=/etc/personal-digital-diary.env
+ExecStart=/opt/personal-digital-diary/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/personal-digital-diary
+
+[Install]
+WantedBy=multi-user.target
